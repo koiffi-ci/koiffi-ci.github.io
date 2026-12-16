@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Koiffi – Réserve ta coiffure en 2 clics</title>
+<meta name="description" content="Koiffi : réserve ta coiffure en 2 clics dans les salons d’Abidjan et de Côte d’Ivoire, et paie l’acompte avec Wave, Orange Money, MTN ou Moov.">
+<meta property="og:title" content="Koiffi – Réserve ta coiffure en 2 clics">
+<meta property="og:description" content="Les salons d’Abidjan et de Côte d’Ivoire, réservation en ligne et paiement mobile money.">
+<meta name="theme-color" content="#e8336d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140f0d);--ink:light-dark(#1c1210,#f6ece6);--mut:light-dark(#6d5a52,#b8a39a);--card:light-dark(#fff6f0,#221815);--line:light-dark(#f0dccf,#3a2a24);--or:#e8336d;--or2:#ff8a3d;--gold:#ffd23f;--sun:linear-gradient(135deg,#ff8a3d,#e8336d 65%,#b0177a);--mg:light-dark(#b0177a,#ff7aae);--mgink:light-dark(#fff,#1c1210);--dk:#1c1210}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Syne,"DM Sans",sans-serif;line-height:1.05;margin:0 0 .4em;letter-spacing:-.01em}
+h2{font-size:clamp(26px,5vw,38px)}h3{font-size:20px}
+button,input,select,textarea{font:inherit;font-size:16px}
+button,.btn{cursor:pointer;min-height:44px;border-radius:14px;border:0;padding:0 18px;font-weight:700;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.acc{background:var(--mg);color:var(--mgink)}
+.orb{background:var(--gold);color:var(--dk)}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--mg);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--ink)}
+label{display:block;font-weight:500;font-size:14px;margin:12px 0 4px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border-radius:20px;padding:18px;border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav id="tabs">
+<style>
+#tabs{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#tabs .wrap{display:flex;justify-content:space-around}
+#tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:700}
+#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tabs a.on{color:var(--or)}
+#tabs a[hidden]{display:none}
+@media(min-width:800px){body{padding-bottom:0}#tabs{position:sticky;top:0;inset:auto;border-top:0;border-bottom:1px solid var(--line)}#tabs .wrap{justify-content:flex-end;gap:6px}#tabs a{flex:none;flex-direction:row;gap:8px;font-size:15px;padding:14px 14px}#tabs .logo{margin-right:auto;color:var(--ink);font-family:Syne,sans-serif;font-size:22px}}
+@media(max-width:799px){#tabs .logo{display:none}}
+#status{padding:10px 16px;text-align:center;font-size:14px;background:var(--gold);color:var(--dk);font-weight:500}
+#status:empty{display:none}
+</style>
+<div class="wrap">
+  <a class="logo" href="#accueil"><svg viewBox="0 0 60 55" style="width:30px;height:28px;stroke:none" aria-hidden="true"><rect x="4" y="6" width="44" height="13" rx="6.5" fill="#e8336d"/><g fill="#e8336d"><rect x="8" y="16" width="4" height="21" rx="2"/><rect x="15" y="16" width="4" height="26" rx="2"/><rect x="22" y="16" width="4" height="21" rx="2"/><rect x="29" y="16" width="4" height="26" rx="2"/><rect x="36" y="16" width="4" height="21" rx="2"/><rect x="43" y="16" width="4" height="26" rx="2"/></g><path d="M52 30l2.2 5.3 5.3 2.2-5.3 2.2L52 45l-2.2-5.3-5.3-2.2 5.3-2.2z" fill="#ffd23f"/></svg>Koiffi</a>
+  <a href="#accueil" data-v="accueil"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+  <a href="#rdv" data-v="rdv"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Mes RDV</a>
+  <a href="#pro" data-v="pro"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 20 4M16 16 4 4"/></svg>Mon salon</a>
+  <a href="#patron" data-v="patron" id="tab-patron" hidden><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M6 6V4h12v2"/></svg>Patron</a>
+</div>
+</nav>
+<div id="status">Chargement…</div>
+
+<style>
+#view{padding-bottom:60px}
+.pad{padding-top:22px}
+/* Accueil */
+.hero{position:relative;overflow:hidden;background:var(--sun);color:#fff}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.hero .bg img.on{opacity:1}
+.hero.photo .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(176,23,122,0) 25%,rgba(176,23,122,.92) 80%)}
+.hero .in{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end;min-height:min(74vh,600px)}
+.hero .txt{padding:48px 0 44px}
+.hero .art{display:flex;align-items:flex-end;justify-content:center;align-self:end}
+.hero .art svg{width:38%;height:auto;flex:none;margin-left:-7%;display:block}
+.hero .art svg:first-child{margin-left:0}
+.hero .art svg:nth-child(2){width:46%;position:relative;z-index:1}
+.hero.photo .in{grid-template-columns:1fr;min-height:min(80vh,640px)}
+.hero.photo .art{display:none}
+.hero h1{font-size:clamp(40px,7vw,68px);margin-bottom:14px}
+.hero p{font-size:18px;font-weight:500;max-width:24em;margin:0 0 22px}
+.hero .btn{min-height:52px;font-size:17px;padding:0 24px}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr;gap:0;min-height:0}.hero .art{order:-1;padding-top:18px}.hero .txt{padding:22px 0 30px}.hero.photo .txt{padding-top:340px}}
+.band{padding:34px 0 6px}
+.band h2 small{display:block;font:500 15px "DM Sans",sans-serif;color:var(--mut);margin-top:6px}
+.styles{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;padding:6px 16px 12px;margin:0 -16px}
+.style{flex:none;width:168px;scroll-snap-align:start;border:0;padding:0;background:none;color:var(--ink);text-align:left;display:block;min-height:0;border-radius:22px;font-weight:500}
+.style svg{display:block;width:168px;height:202px;border-radius:22px;transition:transform .25s}
+.style:hover svg{transform:translateY(-4px) rotate(-1deg)}
+.style b{display:block;font-family:Syne,sans-serif;font-size:17px;margin-top:8px}
+.style.on svg{outline:4px solid var(--mg);outline-offset:3px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;margin:0 -16px}
+.chip{flex:none;min-height:40px;border-radius:99px;padding:0 14px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:500}
+.chip.on{background:var(--or);color:#fff;border-color:var(--or)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:16px}
+.salon{display:block;text-decoration:none;color:inherit;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .2s}
+.salon:hover{transform:translateY(-3px)}
+.salon .cv{height:190px;position:relative;background:var(--sun)}
+.salon .cv img,.salon .cv svg{width:100%;height:100%;object-fit:cover;display:block}
+.salon .cv .nb{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--dk);font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px}
+.salon .tx{padding:14px 16px 16px}
+.salon b{font-family:Syne,sans-serif;font-size:21px;display:block;line-height:1.1}
+.price{font-weight:700;color:var(--mg)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:14px}
+.why div{background:var(--dk);color:#fff;border-radius:20px;padding:18px}
+.why b{display:block;font-family:Syne,sans-serif;font-size:20px;color:var(--or2);margin-bottom:4px}
+.cta{margin-top:30px;background:var(--dk);color:#fff;border-radius:26px;padding:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;overflow:hidden}
+.cta h3{font-size:26px;color:var(--or2)}
+@media(max-width:600px){.cta{grid-template-columns:1fr}}
+/* Salon */
+.shead{position:relative;height:300px;background:var(--sun);overflow:hidden}
+.shead .gal{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory}
+.shead .gal>*{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.shead .gal img{width:min(100%,520px)}
+.back{position:absolute;top:14px;left:14px;z-index:2;background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;text-decoration:none;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.svc{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;margin-top:8px;cursor:pointer;background:var(--bg)}
+.svc input{width:22px;min-height:22px;flex:none;accent-color:var(--mg)}
+.svc>span:first-of-type{flex:1}
+.svc:has(input:checked){border-color:var(--mg);background:var(--card)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:8px}
+.slots button{padding:0;background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.slots button.on{background:var(--mg);color:var(--mgink);border-color:var(--mg)}
+.empty{padding:28px 18px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:18px}
+.bk{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.bk .h{font-family:Syne,sans-serif;font-size:20px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.tag.attente{background:#fff1c2;color:#5c4300;border-color:#f0d27a}
+.tag.confirme{background:#dbeafe;color:#123c7a;border-color:#9cc0f5}
+.tag.acompte,.tag.valide{background:#fde0ec;color:#7a1240;border-color:#f3a3c4}
+.tag.termine{background:#1c1210;color:#fff;border-color:#1c1210}
+.tag.annule,.tag.absent,.tag.refuse{text-decoration:line-through;color:var(--mut)}
+.tag.paye{background:#ffe7d6;color:#7a2e00;border-color:#f6b48a}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.acts button,.acts a{min-height:40px;padding:0 12px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:16px 0 24px}
+.stats div{background:var(--card);border-radius:18px;padding:14px;border:1px solid var(--line)}
+.stats div:first-child{background:var(--sun);color:#fff;border-color:transparent}
+.stats b{display:block;font-family:Syne,sans-serif;font-size:28px;line-height:1.1}
+.ok{border-left:6px solid var(--mg)}
+section{margin-top:28px}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.op{min-height:44px;border-radius:12px;padding:0 14px;font-weight:700;border:2px solid transparent;color:#fff}
+.op.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
+.op-wave{background:#1dc8ff;color:#06263a}.op-om{background:#ff7900;color:#1c1210}.op-mtn{background:#ffcb05;color:#1c1210}.op-moov{background:#0057a8}
+.num{font-family:Syne,sans-serif;font-size:26px;letter-spacing:.02em}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:10px}
+.pics div{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--card)}
+.pics img{width:100%;height:100%;object-fit:cover}
+.pics button{position:absolute;top:6px;right:6px;min-height:32px;padding:0 10px;font-size:13px;background:rgba(0,0,0,.65);color:#fff}
+.sub{border:2px solid var(--or);background:linear-gradient(135deg,var(--card),var(--bg))}
+</style>
+<main id="view"></main>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInAnonymously,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,EmailAuthProvider,linkWithCredential,sendEmailVerification,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,updateDoc,deleteDoc,onSnapshot,query,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* Configuration du projet Firebase Koiffi */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyA__l_moSvX02HICUN1i20rFFymCDvteGs",
+  authDomain: "koiffi.firebaseapp.com",
+  projectId: "koiffi",
+  storageBucket: "koiffi.firebasestorage.app",
+  messagingSenderId: "410969498552",
+  appId: "1:410969498552:web:d87ca4c1edc99db378654d"
+};
+const ADMIN_EMAIL = "koiffi.ci@gmail.com";
+/* ============================================================== */
+{
+const $=s=>document.querySelector(s);
+const view=$('#view'),statusEl=$('#status');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fcfa=n=>(Math.round(Number(n)||0)).toLocaleString('fr-FR')+' FCFA';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const parse=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const addMonths=(s,n)=>{const d=parse(s);d.setMonth(d.getMonth()+n);return ymd(d)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const toMin=t=>{const[a,b]=String(t||'0:0').split(':').map(Number);return a*60+(b||0)};
+const toT=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const frDate=s=>parse(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const frShort=s=>parse(s).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const digits=s=>String(s||'').replace(/\D/g,'');
+const wa=(phone,msg)=>{let n=digits(phone);if(n.length===10)n='225'+n;return n.length>=10?'https://wa.me/'+n+'?text='+encodeURIComponent(msg):''};
+const blob=id=>photoMap[id]||'';
+const QUARTIERS=['Cocody','Riviera','Angré','Yopougon','Marcory','Treichville','Plateau','Adjamé','Abobo','Koumassi','Port-Bouët','Bingerville','Bouaké','Yamoussoukro','San-Pédro','Autre'];
+const ST={attente:'En attente',confirme:'Confirmé',acompte:'Acompte reçu',termine:'Terminé',annule:'Annulé',absent:'Absente'};
+const OPS=[['wave','Wave'],['om','Orange Money'],['mtn','MTN MoMo'],['moov','Moov Money']];
+const OPN=Object.fromEntries(OPS);
+
+/* ---------- Portraits illustrés ---------- */
+const HAIR='#1a0f0a';
+function portrait(k,bg,skin,shirt){
+  bg=bg||'#e8336d';skin=skin||'#7a4a2e';shirt=shirt||'#a3124f';
+  let back='',front='',extra='';
+  const cap=`<path d="M56 104Q54 50 100 46Q146 50 144 104Q136 74 100 70Q64 74 56 104Z" fill="${HAIR}"/>`;
+  if(k==='afro'){
+    back=`<circle cx="100" cy="92" r="76" fill="${HAIR}"/>`+[...Array(26)].map((_,i)=>{const a=i*2.4,r=30+(i*13)%44;return `<circle cx="${(100+Math.cos(a)*r).toFixed(1)}" cy="${(92+Math.sin(a)*r).toFixed(1)}" r="5" fill="#2d1a10"/>`}).join('');
+    front=cap+`<circle cx="150" cy="70" r="9" fill="#ffd23f"/><rect x="146" y="62" width="8" height="16" rx="3" fill="#ffd23f"/>`;
+  }else if(k==='tresses'){
+    back=`<path d="M46 86Q100 14 154 86L166 232H34Z" fill="${HAIR}"/>`+[...Array(15)].map((_,i)=>{const x=46+i*7.6,x2=x+(x-100)*.22;return `<path d="M${x} 84L${x2.toFixed(1)} 222" stroke="#3b2418" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="${x2.toFixed(1)}" cy="226" r="3.4" fill="#ffd23f"/>`}).join('');
+    front=cap+[...Array(6)].map((_,i)=>`<path d="M${64+i*14} 98Q${80+i*7} 60 100 50" stroke="#3b2418" stroke-width="2" fill="none"/>`).join('');
+  }else if(k==='nattes'){
+    back=`<path d="M100 40Q150 40 150 120Q158 190 136 236L114 236Q126 180 120 120Z" fill="${HAIR}"/>`+[...Array(9)].map((_,i)=>`<path d="M${122+(i%2)*10} ${120+i*13}l12 7" stroke="#3b2418" stroke-width="3"/>`).join('');
+    front=`<path d="M58 106Q54 48 100 44Q146 48 142 106Q136 80 100 76Q64 80 58 106Z" fill="${HAIR}"/>`+[...Array(7)].map((_,i)=>`<path d="M${62+i*13} 100Q${76+i*6.5} 58 100 46" stroke="#4a2c1d" stroke-width="3" fill="none"/>`).join('');
+  }else if(k==='lisse'){
+    back=`<path d="M42 100Q40 30 100 30Q160 30 158 100L170 236H30Z" fill="${HAIR}"/><path d="M58 60Q60 160 48 236M142 60Q140 160 152 236" stroke="#3b2418" stroke-width="3" fill="none"/>`;
+    front=`<path d="M56 110Q52 44 104 42Q150 46 144 110Q140 70 112 64Q80 74 56 110Z" fill="${HAIR}"/>`;
+  }else if(k==='foulard'){
+    front=`<path d="M50 104Q40 20 104 14Q166 16 150 104Q140 70 100 66Q62 70 50 104Z" fill="#ffd23f"/>`+[0,1,2,3].map(i=>`<path d="M${58+i*4} ${92-i*16}Q100 ${60-i*18} ${144-i*4} ${92-i*16}" stroke="#b0177a" stroke-width="5" fill="none"/>`).join('')+`<circle cx="104" cy="18" r="18" fill="#ffd23f"/><path d="M90 16Q104 4 118 16" stroke="#b0177a" stroke-width="4" fill="none"/>`;
+    extra=`<circle cx="60" cy="140" r="7" fill="none" stroke="#ffd23f" stroke-width="3"/><circle cx="140" cy="140" r="7" fill="none" stroke="#ffd23f" stroke-width="3"/>`;
+  }else if(k==='barbe'){
+    front=`<path d="M60 100Q56 54 100 52Q144 54 140 100Q134 82 100 80Q66 82 60 100Z" fill="${HAIR}"/><path d="M60 112Q62 174 100 180Q138 174 140 112Q132 150 116 150Q100 142 84 150Q68 150 60 112Z" fill="${HAIR}"/>`;
+  }
+  return `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="200" height="240" fill="${bg}"/>${back}
+  <path d="M86 150h28v40H86z" fill="${skin}"/><path d="M24 244Q32 188 100 184Q168 188 176 244Z" fill="${shirt}"/>
+  <ellipse cx="100" cy="118" rx="42" ry="52" fill="${skin}"/>
+  <path d="M78 116q7 5 14 0M108 116q7 5 14 0" stroke="#24130b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M90 146q10 7 20 0q-10 -4 -20 0Z" fill="#5b1a24"/>${front}${extra}</svg>`;
+}
+const STYLES=[
+  {k:'tresses',n:'Box braids',kw:'tresse',bg:'#b0177a',sk:'#6b3d24',sh:'#ffd23f'},
+  {k:'nattes',n:'Nattes collées',kw:'natte',bg:'#ffd23f',sk:'#8d5a3b',sh:'#e8336d'},
+  {k:'afro',n:'Afro & naturel',kw:'afro',bg:'#e8336d',sk:'#5a3420',sh:'#1c1210'},
+  {k:'lisse',n:'Tissage & perruque',kw:'tissage',bg:'#1c1210',sk:'#7a4a2e',sh:'#a3124f'},
+  {k:'foulard',n:'Chignon & attaches',kw:'chignon',bg:'#ff8a3d',sk:'#6b3d24',sh:'#b0177a'},
+  {k:'barbe',n:'Barbier',kw:'barb',bg:'#2b1530',sk:'#4a2a18',sh:'#1c1210'}];
+const pick=id=>STYLES[[...String(id)].reduce((a,c)=>a+c.charCodeAt(0),0)%STYLES.length];
+
+/* ---------- État ---------- */
+const fbApp=initializeApp(FIREBASE_CONFIG),auth=getAuth(fbApp),fs=getFirestore(fbApp);
+const DB={doc:p=>({set:v=>setDoc(doc(fs,p),v),update:v=>updateDoc(doc(fs,p),v),delete:()=>deleteDoc(doc(fs,p))})};
+let db=DB,me=null,isOwner=false,user=null,pubB=[],privs={},privSrc={},photoMap={},unsubs=[];
+const isPro=()=>!!(user&&!user.isAnonymous&&user.email);
+const mergeB=()=>{bookings=pubB.map(b=>({...b,...(privs[b.id]||{}),id:b.id}))};
+const fillPh=()=>document.querySelectorAll('img[data-ph]').forEach(im=>{const u=photoMap[im.dataset.ph];if(u&&im.getAttribute('src')!==u)im.src=u});
+let salons=[],bookings=[],subs={},payments=[],cfg={};
+let gotS=false,gotB=false;
+let cur='',quart='Tous',q='',sel={},proFor=null,agDate=today(),heroT=null,pending=false;
+const mine=()=>{try{return JSON.parse(localStorage.getItem('koiffi-rdv')||'[]')}catch(e){return[]}};
+const addMine=id=>{try{localStorage.setItem('koiffi-rdv',JSON.stringify([...mine(),id]))}catch(e){}};
+const say=t=>{statusEl.textContent=t};
+const price=()=>+cfg.price||5000, trial=()=>cfg.trialDays==null?30:+cfg.trialDays;
+const trialEnd=s=>ymd(new Date((s.createdAt||Date.now())+trial()*864e5));
+const paidUntil=s=>(subs[s.id]&&subs[s.id].paidUntil)||'';
+const activeUntil=s=>{const p=paidUntil(s),t=trialEnd(s);return p>t?p:t};
+const visible=s=>activeUntil(s)>=today();
+const subState=s=>{const p=paidUntil(s);if(p&&p>=today())return['paye','Payé jusqu’au '+frShort(p)];if(trialEnd(s)>=today())return['attente','Essai gratuit jusqu’au '+frShort(trialEnd(s))];return['annule','Expiré']};
+const typing=el=>{const a=document.activeElement;return el&&a&&el.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)};
+async function shrink(file){const img=await createImageBitmap(file);let max=1000,q=.75,url='';
+  do{const sc=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);url=c.toDataURL('image/jpeg',q);max-=150;q-=.07}while(url.length>700000&&max>300);return url}
+async function upload(file){const data=await shrink(file);const id=uid('ph');await db.doc('photos/'+id).set({data,ownerId:me,createdAt:Date.now()});photoMap[id]=data;return id}
+function copyBtn(txt){return `<button type="button" class="alt" data-copy="${esc(txt)}">Copier</button>`}
+
+/* ---------- Accueil ---------- */
+function vAccueil(){
+  const photos=(cfg.heroPhotos||[]);
+  view.innerHTML=`<div class="hero${photos.length?' photo':''}" id="hero">
+    <div class="bg">${photos.map((p,i)=>`<img data-ph="${esc(p)}" src="${esc(blob(p))}" alt=""${i?'':' class="on"'}>`).join('')}</div>
+    <div class="in"><div class="txt"><h1>Ta plus belle coiffure commence ici.</h1>
+    <p>Les meilleurs salons d’Abidjan et de toute la Côte d’Ivoire. Réserve en 2 clics, paie l’acompte avec ton mobile money.</p>
+    <div class="row"><a class="btn orb" href="#salons-liste" id="gol">Réserver maintenant</a><a class="btn alt" style="border-color:#fff;color:#fff" href="#pro">J’ai un salon</a></div></div>
+    <div class="art">${portrait('tresses','transparent','#6b3d24','#ffd23f')}${portrait('afro','transparent','#5a3420','#1c1210')}${portrait('foulard','transparent','#7a4a2e','#ffd23f')}</div></div>
+  </div>
+  <div class="wrap">
+  <div class="band"><h2>Les styles du moment<small>Touche un style pour trouver les salons qui le font.</small></h2>
+  <div class="styles" id="sty">${STYLES.map(s=>`<button class="style${q===s.kw?' on':''}" data-kw="${s.kw}">${portrait(s.k,s.bg,s.sk,s.sh)}<b>${s.n}</b></button>`).join('')}</div></div>
+  <div class="band" id="salons-liste"><h2>Salons près de toi</h2>
+  <input id="q" type="search" placeholder="Nom du salon ou prestation (tresses, ongles…)" value="${esc(q)}" aria-label="Rechercher">
+  <div class="filters" id="qf">${['Tous',...QUARTIERS].map(x=>`<button class="chip${x===quart?' on':''}" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+  <div id="slist"></div></div>
+  <div class="band"><h2>Pourquoi Koiffi ?</h2><div class="why">
+    <div><b>Fini l’attente</b>Tu arrives à ton heure, ta coiffeuse t’attend.</div>
+    <div><b>Les prix à l’avance</b>Tu vois le prix de chaque prestation avant de réserver.</div>
+    <div><b>Paiement mobile</b>Wave, Orange Money, MTN ou Moov : l’acompte part en 1 minute.</div></div></div>
+  <div class="cta"><div><h3>Tu as un salon ?</h3><p style="margin:0">Remplis ton agenda, reçois les acomptes et arrête de perdre des clientes. ${trial()} jours d’essai gratuit.</p></div><a class="btn orb" href="#pro">Inscrire mon salon</a></div>
+  </div>`;
+  $('#q').addEventListener('input',e=>{q=e.target.value;document.querySelectorAll('#sty .style').forEach(x=>x.classList.toggle('on',x.dataset.kw===q));rSalons()});
+  $('#gol').addEventListener('click',e=>{e.preventDefault();$('#salons-liste').scrollIntoView({behavior:'smooth'})});
+  clearInterval(heroT);
+  if(photos.length>1){let i=0;heroT=setInterval(()=>{const im=document.querySelectorAll('#hero .bg img');if(!im.length){clearInterval(heroT);return}im[i%im.length].classList.remove('on');i++;im[i%im.length].classList.add('on')},5000)}
+  rSalons();
+}
+function rSalons(){
+  const el=$('#slist');if(!el)return;
+  if(!gotS){el.innerHTML='<p class="mut">Chargement des salons…</p>';return}
+  const k=q.trim().toLowerCase();
+  const list=salons.filter(s=>visible(s)&&(quart==='Tous'||s.quartier===quart)&&(!k||(s.name+' '+(s.services||[]).map(v=>v.n).join(' ')+' '+(s.desc||'')).toLowerCase().includes(k)));
+  if(!list.length){el.innerHTML=`<div class="empty" style="margin-top:16px">${salons.some(visible)?'Aucun salon ne correspond. Essaie un autre style ou quartier.':'Les premiers salons arrivent bientôt.<br>Tu as un salon ? <a href="#pro">Inscris-le maintenant</a>.'}</div>`;return}
+  const t=today();
+  el.innerHTML='<div class="list">'+list.map(s=>{
+    const ps=(s.services||[]).map(v=>+v.p).filter(Boolean),st=pick(s.id),ph=(s.photos||[])[0];
+    const nouveau=addDays(ymd(new Date(s.createdAt||0)),21)>=t;
+    return `<a class="salon" href="#salon-${esc(s.id)}"><div class="cv">${ph?`<img data-ph="${esc(ph)}" src="${esc(blob(ph))}" alt="" loading="lazy">`:portrait(st.k,st.bg,st.sk,st.sh)}${nouveau?'<span class="nb">Nouveau</span>':''}</div>
+    <div class="tx"><b>${esc(s.name)}</b><span class="mut">${esc(s.quartier)} · ${esc(s.open)}–${esc(s.close)}</span>
+    <p style="margin:8px 0">${esc((s.services||[]).slice(0,3).map(v=>v.n).join(' · ')||'Prestations bientôt en ligne')}</p>
+    ${ps.length?`<span class="price">À partir de ${fcfa(Math.min(...ps))}</span>`:''}</div></a>`}).join('')+'</div>';
+}
+
+/* ---------- Fiche salon et réservation ---------- */
+const sOps=s=>OPS.filter(([k])=>(s.pay||{})[k]||(k==='wave'&&s.wave));
+const sNum=(s,k)=>(s.pay||{})[k]||(k==='wave'?s.wave:'')||'';
+function vSalon(id){
+  const s=salons.find(x=>x.id===id);
+  if(!s||(!visible(s)&&s.ownerId!==me&&!isOwner)){view.innerHTML=`<div class="wrap pad"><a href="#accueil">← Accueil</a><div class="empty" style="margin-top:12px">${gotS?'Ce salon n’est pas disponible pour le moment.':'Chargement…'}</div></div>`;return}
+  if(sel.id!==id)sel={id,svc:null,date:today(),time:null};
+  const st=pick(s.id),w=wa(s.phone,'Bonjour '+s.name+', je vous contacte depuis Koiffi.');
+  const ph=s.photos||[];
+  view.innerHTML=`<div class="shead"><a class="back" href="#accueil">← Retour</a><div class="gal">${ph.length?ph.map(p=>`<img data-ph="${esc(p)}" src="${esc(blob(p))}" alt="Réalisation du salon">`).join(''):portrait(st.k,st.bg,st.sk,st.sh)}</div></div>
+  <div class="wrap pad">
+  <h2>${esc(s.name)}</h2>
+  <p class="mut" style="margin-top:0">${esc(s.quartier)} · ouvert de ${esc(s.open)} à ${esc(s.close)} · Tél. ${esc(s.phone)}${ph.length>1?' · glisse les photos pour voir leurs réalisations':''}</p>
+  ${s.desc?`<p>${esc(s.desc)}</p>`:''}
+  ${w?`<a class="btn alt" href="${esc(w)}" target="_blank" rel="noopener">Écrire au salon sur WhatsApp</a>`:''}
+  <section><h3>1. Choisis ta prestation</h3><div id="svcs">${(s.services||[]).length?s.services.map((v,i)=>`<label class="svc"><input type="radio" name="svc" value="${i}"${sel.svc===i?' checked':''}><span><b>${esc(v.n)}</b><br><span class="mut">${esc(v.d)} min</span></span><span class="price">${fcfa(v.p)}</span></label>`).join(''):'<div class="empty">Ce salon n’a pas encore ajouté ses prestations.</div>'}</div></section>
+  <section><h3>2. Choisis le jour et l’heure</h3>
+  <input type="date" id="dt" min="${today()}" value="${esc(sel.date)}" aria-label="Date">
+  <div id="slots" class="slots"></div></section>
+  <section><h3>3. Tes coordonnées</h3>
+  <form id="bf"><div class="g2"><div><label for="cn">Ton nom</label><input id="cn" required autocomplete="name"></div>
+  <div><label for="cp">Ton numéro (WhatsApp)</label><input id="cp" type="tel" required inputmode="tel" placeholder="07 00 00 00 00"></div></div>
+  <p id="sum" class="mut"></p>
+  <button class="acc" id="go" style="width:100%;min-height:52px" disabled>Réserver</button></form>
+  <div id="done"></div></section></div>`;
+  view.querySelectorAll('input[name=svc]').forEach(r=>r.addEventListener('change',e=>{sel.svc=+e.target.value;sel.time=null;rSlots()}));
+  $('#dt').addEventListener('change',e=>{sel.date=e.target.value||today();sel.time=null;rSlots()});
+  $('#bf').addEventListener('submit',e=>{e.preventDefault();book(s.id)});
+  rSlots();
+}
+function freeSlots(s,date,dur){
+  const o=toMin(s.open||'08:00'),c=toMin(s.close||'19:00'),cap=Math.max(1,+s.postes||1);
+  const bs=bookings.filter(b=>b.salonId===s.id&&b.date===date&&!['annule','absent'].includes(b.status));
+  const n=new Date(),now=date===today()?n.getHours()*60+n.getMinutes():-1;
+  const out=[];
+  for(let t=o;t+dur<=c;t+=30){const used=bs.filter(b=>{const bt=toMin(b.time);return bt<t+dur&&t<bt+(+b.dur||30)}).length;out.push({t:toT(t),ok:used<cap&&t>now})}
+  return out;
+}
+function rSlots(){
+  const el=$('#slots');if(!el)return;
+  const s=salons.find(x=>x.id===sel.id);if(!s)return;
+  const v=(s.services||[])[sel.svc];
+  if(!v){el.innerHTML='<p class="mut" style="grid-column:1/-1">Choisis d’abord une prestation.</p>';rSum();return}
+  const sl=freeSlots(s,sel.date,+v.d||30);
+  if(sel.time&&!sl.find(x=>x.t===sel.time&&x.ok))sel.time=null;
+  el.innerHTML=sl.some(x=>x.ok)?sl.map(x=>`<button type="button" data-t="${x.t}" class="${x.t===sel.time?'on':''}"${x.ok?'':' disabled'}>${x.t}</button>`).join(''):'<p class="mut" style="grid-column:1/-1">Plus de créneau libre ce jour-là. Essaie une autre date.</p>';
+  rSum();
+}
+function rSum(){
+  const s=salons.find(x=>x.id===sel.id),v=s&&(s.services||[])[sel.svc],el=$('#sum'),go=$('#go');if(!el)return;
+  if(v&&sel.time){const a=Math.round((+v.p)*(+s.acompte||0)/100);el.textContent=`${v.n} · ${frDate(sel.date)} à ${sel.time} · ${fcfa(v.p)}`+(a?` · acompte : ${fcfa(a)}`:'');go.disabled=!db}
+  else{el.textContent='';go.disabled=true}
+}
+function payBox(b,s,opt){
+  const ops=sOps(s);
+  if(!ops.length)return `<p>Le salon t’indiquera comment payer l’acompte de <b>${fcfa(b.acompte)}</b> sur WhatsApp.</p>`;
+  const k=opt&&ops.find(o=>o[0]===opt)?opt:ops[0][0];
+  return `<div class="paybox" data-b="${esc(b.id)}"><p style="margin:0">Envoie <b>${fcfa(b.acompte)}</b> au salon avec :</p>
+  <div class="ops">${ops.map(([o,n])=>`<button type="button" class="op op-${o}${o===k?' on':''}" data-op="${o}">${n}</button>`).join('')}</div>
+  <div class="row"><span class="num">${esc(sNum(s,k))}</span>${copyBtn(sNum(s,k))}</div>
+  <p class="mut">Au nom de ${esc((s.pay||{}).holder||s.name)}. Mets la référence <b>${esc(b.ref)}</b> en motif si possible.</p>
+  <form class="txf"><label>ID de la transaction (dans le SMS de confirmation)</label><div class="row"><input name="tx" required style="flex:1;width:auto" placeholder="Ex. CI241215.1530.A12345"><button class="acc">J’ai payé</button></div></form></div>`;
+}
+async function book(sid){
+  const s=salons.find(x=>x.id===sid),v=s&&(s.services||[])[sel.svc];
+  const name=$('#cn').value.trim(),phone=$('#cp').value.trim();
+  if(!v||!sel.time||!name||digits(phone).length<8){$('#sum').textContent='Remplis ton nom et un numéro valide.';return}
+  if(!freeSlots(s,sel.date,+v.d||30).find(x=>x.t===sel.time&&x.ok)){sel.time=null;rSlots();$('#sum').textContent='Ce créneau vient d’être pris. Choisis-en un autre.';return}
+  const id=uid('b'),ref=id.slice(-5).toUpperCase(),acompte=Math.round((+v.p)*(+s.acompte||0)/100);
+  const pub={salonId:s.id,salonName:s.name,service:v.n,price:+v.p,dur:+v.d||30,date:sel.date,time:sel.time,status:'attente',acompte,ref,createdBy:me,createdAt:Date.now()};
+  const priv={client:name,phone,createdBy:me,salonOwner:s.ownerId,salonId:s.id};
+  const b={...pub,...priv};
+  $('#go').disabled=true;$('#go').textContent='Envoi…';
+  try{if(!me)throw 0;await db.doc('bookings/'+id).set(pub);await db.doc('bookingPrivate/'+id).set(priv);addMine(id)}
+  catch(e){$('#go').disabled=false;$('#go').textContent='Réserver';$('#sum').textContent='La réservation n’a pas pu être enregistrée. Réessaie.';return}
+  $('#bf').hidden=true;b.id=id;
+  const w=wa(s.phone,`Bonjour, j'ai réservé sur Koiffi : ${v.n} le ${frDate(b.date)} à ${b.time}. Réf ${ref}. ${name}`);
+  $('#done').innerHTML=`<div class="card ok"><h3>Rendez-vous demandé ! 🎉</h3>
+  <p><b>${esc(v.n)}</b> chez ${esc(s.name)}<br>${esc(frDate(b.date))} à ${esc(b.time)}<br>Référence : <b>${esc(ref)}</b></p>
+  ${acompte?payBox(b,s):'<p>Le salon va confirmer ton rendez-vous.</p>'}
+  <div class="row" style="margin-top:12px">${w?`<a class="btn alt" href="${esc(w)}" target="_blank" rel="noopener">Prévenir le salon sur WhatsApp</a>`:''}<a class="btn alt" href="#rdv">Mes rendez-vous</a></div></div>`;
+}
+
+/* ---------- Mes rendez-vous ---------- */
+function vRdv(){view.innerHTML='<div class="wrap pad"><h2>Mes rendez-vous</h2><div id="rlist"></div></div>';rRdv()}
+function rRdv(){
+  const el=$('#rlist');if(!el)return;if(typing(el)){pending=true;return}
+  if(!gotB){el.innerHTML='<p class="mut">Chargement…</p>';return}
+  const ids=new Set(mine());
+  const list=bookings.filter(b=>ids.has(b.id)||(me&&b.createdBy===me)).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  if(!list.length){el.innerHTML='<div class="empty">Aucun rendez-vous pour l’instant.<br><a href="#accueil">Trouve ton salon</a></div>';return}
+  const t=today();
+  el.innerHTML=list.map(b=>{const up=b.date>=t&&!['annule','absent','termine'].includes(b.status),s=salons.find(x=>x.id===b.salonId);
+    const needPay=up&&b.acompte&&!b.tx&&b.status!=='acompte'&&s;
+    return `<div class="bk"><div class="h">${esc(b.time)}</div><div>
+    <b>${esc(b.service)}</b> · ${esc(b.salonName)}<br><span class="mut">${esc(frDate(b.date))} · ${fcfa(b.price)} · réf ${esc(b.ref)}</span><br>
+    <span class="tag ${esc(b.status)}">${esc(ST[b.status]||b.status)}</span> ${b.tx&&b.status!=='acompte'?'<span class="tag paye">Paiement envoyé, en vérification</span>':''}
+    ${needPay?`<details style="margin-top:8px"><summary><b>Payer l’acompte (${fcfa(b.acompte)})</b></summary>${payBox(b,s)}</details>`:''}
+    ${up?`<div class="acts"><button class="alt" data-cancel="${esc(b.id)}">Annuler</button></div>`:''}</div></div>`}).join('');
+}
+
+/* ---------- Espace salon ---------- */
+const mySalon=()=>me?salons.find(s=>s.ownerId===me):null;
+function salonForm(s){
+  s=s||{open:'08:00',close:'19:00',postes:1,acompte:20,quartier:'Cocody'};const p=s.pay||{};
+  return `<form id="sf"><div class="g2">
+  <div><label for="f-name">Nom du salon</label><input id="f-name" required value="${esc(s.name||'')}"></div>
+  <div><label for="f-q">Quartier / ville</label><select id="f-q">${QUARTIERS.map(x=>`<option${x===s.quartier?' selected':''}>${esc(x)}</option>`).join('')}</select></div>
+  <div><label for="f-ph">Téléphone (WhatsApp)</label><input id="f-ph" type="tel" required value="${esc(s.phone||'')}" placeholder="07 00 00 00 00"></div>
+  <div><label for="f-o">Ouverture</label><input id="f-o" type="time" value="${esc(s.open)}"></div>
+  <div><label for="f-c">Fermeture</label><input id="f-c" type="time" value="${esc(s.close)}"></div>
+  <div><label for="f-p">Clientes en même temps (postes)</label><input id="f-p" type="number" min="1" max="20" value="${esc(s.postes)}"></div>
+  <div><label for="f-a">Acompte demandé (%)</label><input id="f-a" type="number" min="0" max="100" step="5" value="${esc(s.acompte)}"></div>
+  </div><label for="f-d">Description</label><textarea id="f-d" rows="3" placeholder="Spécialités, adresse précise, repères…">${esc(s.desc||'')}</textarea>
+  <h3 style="margin-top:20px">Mes numéros pour recevoir l’argent des clientes</h3><p class="mut" style="margin-top:0">Remplis ceux que tu utilises. Les clientes paient l’acompte directement sur ces numéros.</p>
+  <div class="g2">${OPS.map(([k,n])=>`<div><label for="f-${k}">${n}</label><input id="f-${k}" type="tel" value="${esc(p[k]||(k==='wave'?s.wave||'':''))}" placeholder="07 00 00 00 00"></div>`).join('')}
+  <div><label for="f-hold">Nom du titulaire des comptes</label><input id="f-hold" value="${esc(p.holder||'')}"></div></div>
+  <p id="sfm" class="mut"></p><button class="acc">${s.id?'Enregistrer':'Créer mon salon'}</button></form>`;
+}
+function readForm(){const pay={holder:$('#f-hold').value.trim()};OPS.forEach(([k])=>pay[k]=$('#f-'+k).value.trim());
+  return{name:$('#f-name').value.trim(),quartier:$('#f-q').value,phone:$('#f-ph').value.trim(),open:$('#f-o').value||'08:00',close:$('#f-c').value||'19:00',postes:Math.max(1,+$('#f-p').value||1),acompte:Math.min(100,Math.max(0,+$('#f-a').value||0)),desc:$('#f-d').value.trim(),pay}}
+const authErr=c=>({'auth/email-already-in-use':'Cet e-mail a déjà un compte : touche « Me connecter ».','auth/credential-already-in-use':'Cet e-mail a déjà un compte : touche « Me connecter ».','auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/wrong-password':'E-mail ou mot de passe incorrect.','auth/user-not-found':'Aucun compte avec cet e-mail.','auth/weak-password':'Mot de passe trop court (6 caractères minimum).','auth/invalid-email':'Adresse e-mail invalide.','auth/too-many-requests':'Trop d’essais. Réessaie dans quelques minutes.','auth/network-request-failed':'Pas de connexion internet.'}[c]||('Erreur : '+c));
+function authForm(){
+  view.innerHTML=`<div class="wrap pad"><h2>Espace salon</h2><p>Crée ton compte pour inscrire ton salon, ou connecte-toi. <b>${trial()} jours d’essai gratuit.</b></p>
+  <div class="card"><form id="af"><label for="a-e">E-mail</label><input id="a-e" type="email" required autocomplete="email">
+  <label for="a-p">Mot de passe (6 caractères minimum)</label><input id="a-p" type="password" required minlength="6" autocomplete="current-password">
+  <p id="afm" class="mut"></p><div class="row"><button class="acc" data-m="new">Créer mon compte</button><button class="alt" data-m="in">Me connecter</button></div>
+  <p style="margin-bottom:0"><a href="#" id="a-f">Mot de passe oublié ?</a></p></form></div></div>`;
+  let mode='new';
+  $('#af').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m}));
+  $('#af').addEventListener('submit',async e=>{e.preventDefault();const em=$('#a-e').value.trim(),pw=$('#a-p').value;$('#afm').textContent='Un instant…';
+    try{
+      if(mode==='new'){let r;
+        if(auth.currentUser&&auth.currentUser.isAnonymous)r=await linkWithCredential(auth.currentUser,EmailAuthProvider.credential(em,pw));
+        else r=await createUserWithEmailAndPassword(auth,em,pw);
+        try{await sendEmailVerification(r.user)}catch(_){}
+        await r.user.getIdToken(true);handleUser(auth.currentUser);
+      }else await signInWithEmailAndPassword(auth,em,pw);
+    }catch(err){$('#afm').textContent=authErr(err.code)}});
+  $('#a-f').addEventListener('click',async e=>{e.preventDefault();const em=$('#a-e').value.trim();if(!em){$('#afm').textContent='Écris d’abord ton e-mail.';return}
+    try{await sendPasswordResetEmail(auth,em);$('#afm').textContent='E-mail envoyé : ouvre-le pour choisir un nouveau mot de passe.'}catch(err){$('#afm').textContent=authErr(err.code)}});
+}
+function vPro(){
+  if(!me){view.innerHTML='<div class="wrap pad"><p class="mut">Chargement…</p></div>';proFor=null;return}
+  if(!isPro()){authForm();proFor='auth';return}
+  if(!gotS){view.innerHTML='<div class="wrap pad"><p class="mut">Chargement…</p></div>';return}
+  const s=mySalon();proFor=s?s.id:'none';
+  if(!s){
+    view.innerHTML=`<div class="wrap pad"><h2>Inscris ton salon</h2><p>Tes clientes réservent en ligne, paient l’acompte par mobile money, et tu reçois tout ici. <b>${trial()} jours d’essai gratuit</b>, puis ${fcfa(price())} par mois.</p><div class="card">${salonForm()}</div><p class="mut">Connecté : ${esc(user.email)} · <a href="#" id="lo">Se déconnecter</a></p></div>`;
+    $('#lo').addEventListener('click',e=>{e.preventDefault();signOut(auth)});
+    $('#sf').addEventListener('submit',async e=>{e.preventDefault();const d=readForm();if(!d.name||!d.phone)return;$('#sfm').textContent='Création…';
+      try{await db.doc('salons/'+uid('s')).set({...d,services:[],photos:[],ownerId:me,createdAt:Date.now()})}catch(err){$('#sfm').textContent='Impossible de créer le salon. Réessaie.'}});
+    return;
+  }
+  view.innerHTML=`<div class="wrap pad"><h2>${esc(s.name)}</h2><div class="row" style="justify-content:space-between"><p class="mut" style="margin:0">Ton tableau de bord · ${esc(user.email)}</p><button class="alt" id="lo" style="min-height:40px">Se déconnecter</button></div>
+  <div class="stats" id="stats"></div>
+  <div class="card sub" id="subbox"></div>
+  <section><div class="row" style="justify-content:space-between"><h3 style="margin:0">Agenda</h3>
+  <div class="row"><button class="alt" id="ap" aria-label="Jour précédent">←</button><input type="date" id="ad" value="${agDate}" style="width:auto"><button class="alt" id="an" aria-label="Jour suivant">→</button></div></div>
+  <div id="agenda"></div></section>
+  <section><h3>Photos de mes réalisations</h3><p class="mut" style="margin-top:0">Les belles photos donnent envie de réserver. La première sert de couverture.</p>
+  <div class="pics" id="pics"></div>
+  <label class="btn alt" style="margin-top:10px;width:auto;display:inline-flex" id="upl">Ajouter des photos<input type="file" accept="image/*" multiple hidden id="pf"></label> <span id="pfm" class="mut"></span></section>
+  <section><h3>Mes prestations</h3><div id="svl"></div>
+  <form id="svf" class="card" style="margin-top:12px"><div class="g2">
+  <div><label for="sv-n">Prestation</label><input id="sv-n" required placeholder="Tresses nattes collées"></div>
+  <div><label for="sv-p">Prix (FCFA)</label><input id="sv-p" type="number" min="0" step="500" required placeholder="5000"></div>
+  <div><label for="sv-d">Durée (minutes)</label><input id="sv-d" type="number" min="15" step="15" value="60"></div></div>
+  <button style="margin-top:12px">Ajouter la prestation</button></form></section>
+  <section><h3>Infos du salon et paiements</h3><div class="card">${salonForm(s)}</div></section></div>`;
+  const mv=n=>{agDate=addDays(agDate,n);$('#ad').value=agDate;rPro()};
+  $('#ap').addEventListener('click',()=>mv(-1));$('#an').addEventListener('click',()=>mv(1));
+  $('#ad').addEventListener('change',e=>{agDate=e.target.value||today();rPro()});
+  $('#lo').addEventListener('click',()=>signOut(auth));
+  $('#pf').addEventListener('change',async e=>{const cs=mySalon();const fs=[...e.target.files].slice(0,8);if(!cs||!fs.length)return;
+    $('#pfm').textContent='Envoi des photos…';const ids=[];
+    for(const f of fs){try{ids.push(await upload(f))}catch(err){$('#pfm').textContent='Une photo n’a pas pu être envoyée.'}}
+    if(ids.length){try{await db.doc('salons/'+cs.id).update({photos:[...(cs.photos||[]),...ids].slice(0,12)});$('#pfm').textContent=ids.length+' photo(s) ajoutée(s).'}catch(err){$('#pfm').textContent='Photos non enregistrées.'}}
+    e.target.value=''});
+  $('#svf').addEventListener('submit',async e=>{e.preventDefault();const cs=mySalon();if(!cs)return;
+    const v={n:$('#sv-n').value.trim(),p:+$('#sv-p').value||0,d:+$('#sv-d').value||30};if(!v.n)return;
+    try{await db.doc('salons/'+cs.id).update({services:[...(cs.services||[]),v]});$('#sv-n').value='';$('#sv-p').value=''}catch(err){say('Prestation non enregistrée. Réessaie.')}});
+  $('#sf').addEventListener('submit',async e=>{e.preventDefault();const d=readForm();if(!d.name)return;$('#sfm').textContent='Enregistrement…';
+    try{await db.doc('salons/'+s.id).update(d);$('#sfm').textContent='Enregistré.'}catch(err){$('#sfm').textContent='Non enregistré. Réessaie.'}});
+  rPro();
+}
+function rSub(s){
+  const el=$('#subbox');if(!el||typing(el))return;
+  const [c,l]=subState(s),until=activeUntil(s),left=Math.round((parse(until)-parse(today()))/864e5);
+  const myP=payments.filter(p=>p.salonId===s.id).sort((a,b)=>b.createdAt-a.createdAt);
+  const wait=myP.find(p=>p.status==='a_verifier');
+  const nums=cfg.numbers||{},ops=OPS.filter(([k])=>nums[k]);
+  el.innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">Mon abonnement Koiffi</h3><span class="tag ${c}">${esc(l)}</span></div>
+  <p>${left>=0?`Ton salon est visible par les clientes encore <b>${left} jour${left>1?'s':''}</b>.`:'<b>Ton salon n’est plus visible par les clientes.</b> Renouvelle pour revenir dans la liste.'} Prix : <b>${fcfa(price())} / mois</b>.</p>
+  ${wait?`<p class="tag paye">Paiement de ${fcfa(wait.amount)} envoyé, en cours de vérification</p>`:
+  ops.length?`<details${left<7?' open':''}><summary><b>Payer mon abonnement</b></summary>
+  <p class="mut">Envoie le montant sur un de ces numéros${cfg.holder?' (au nom de '+esc(cfg.holder)+')':''}, puis déclare ton paiement.</p>
+  ${ops.map(([k,n])=>`<div class="row" style="margin:6px 0"><span class="op op-${k}" style="display:inline-flex;align-items:center">${n}</span><span class="num" style="font-size:20px">${esc(nums[k])}</span>${copyBtn(nums[k])}</div>`).join('')}
+  <form id="subf"><div class="g2"><div><label for="sb-m">Nombre de mois</label><select id="sb-m">${[1,3,6,12].map(m=>`<option value="${m}">${m} mois : ${fcfa(m*price())}</option>`).join('')}</select></div>
+  <div><label for="sb-o">Payé avec</label><select id="sb-o">${ops.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></div>
+  <div><label for="sb-t">ID de la transaction</label><input id="sb-t" required></div></div>
+  <button class="acc" style="margin-top:12px">Déclarer mon paiement</button></form></details>`:'<p class="mut">Les numéros de paiement Koiffi seront bientôt affichés ici.</p>'}`;
+  const f=$('#subf');if(f)f.addEventListener('submit',async e=>{e.preventDefault();const m=+$('#sb-m').value||1,tx=$('#sb-t').value.trim();if(!tx)return;
+    try{await db.doc('payments/'+uid('p')).set({salonId:s.id,salonName:s.name,months:m,amount:m*price(),op:$('#sb-o').value,tx,status:'a_verifier',by:me,salonOwner:me,createdAt:Date.now()})}catch(err){say('Déclaration non envoyée. Réessaie.')}});
+}
+function rPro(){
+  const s=mySalon();if(!s||!$('#agenda'))return;
+  rSub(s);
+  const all=bookings.filter(b=>b.salonId===s.id),t=today(),mo=t.slice(0,7);
+  const live=b=>!['annule','absent'].includes(b.status);
+  const ca=all.filter(b=>b.status==='termine'&&b.date.startsWith(mo)).reduce((a,b)=>a+(+b.price||0),0);
+  const ac=all.filter(b=>['acompte','termine'].includes(b.status)&&b.date.startsWith(mo)).reduce((a,b)=>a+(+b.acompte||0),0);
+  $('#stats').innerHTML=[['Aujourd’hui',all.filter(b=>b.date===t&&live(b)).length+' RDV'],['À confirmer',all.filter(b=>b.status==='attente'&&b.date>=t).length],['Encaissé ce mois',fcfa(ca)],['Acomptes reçus',fcfa(ac)]].map(([l,v])=>`<div><span>${l}</span><b>${esc(v)}</b></div>`).join('');
+  const day=all.filter(b=>b.date===agDate).sort((a,b)=>a.time.localeCompare(b.time));
+  $('#agenda').innerHTML=`<p class="mut">${esc(frDate(agDate))}</p>`+(day.length?day.map(b=>{
+    const w=wa(b.phone,`Bonjour ${b.client}, votre rendez-vous chez ${s.name} (${b.service}) le ${frDate(b.date)} à ${b.time} est confirmé. Réf ${b.ref}.`);
+    const btn=(st,l,c='alt')=>b.status===st?'':`<button class="${c}" data-st="${st}" data-id="${esc(b.id)}">${l}</button>`;
+    return `<div class="bk"><div class="h">${esc(b.time)}</div><div>
+    <b>${esc(b.client)}</b> · ${esc(b.service)} · <span class="price">${fcfa(b.price)}</span><br>
+    <span class="mut">Tél. ${esc(b.phone)} · réf ${esc(b.ref)}${b.acompte?' · acompte '+fcfa(b.acompte):''}</span><br>
+    <span class="tag ${esc(b.status)}">${esc(ST[b.status]||b.status)}</span>
+    ${b.tx&&b.status!=='acompte'?`<p style="margin:6px 0 0"><span class="tag paye">Paiement déclaré</span> ${esc(OPN[b.payOp]||'')} · ID <b>${esc(b.tx)}</b> — vérifie ton SMS puis touche « Acompte reçu ».</p>`:''}
+    <div class="acts">${btn('confirme','Confirmer','acc')}${b.acompte?btn('acompte','Acompte reçu'):''}${btn('termine','Terminé')}${btn('absent','Absente')}${btn('annule','Annuler')}
+    ${w?`<a class="btn alt" href="${esc(w)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div></div></div>`}).join(''):'<div class="empty">Aucun rendez-vous ce jour-là.</div>');
+  $('#svl').innerHTML=(s.services||[]).length?s.services.map((v,i)=>`<div class="svc" style="cursor:default"><span><b>${esc(v.n)}</b><br><span class="mut">${esc(v.d)} min</span></span><span class="price">${fcfa(v.p)}</span><button class="alt" data-delsvc="${i}" aria-label="Retirer ${esc(v.n)}">Retirer</button></div>`).join(''):'<div class="empty">Ajoute tes prestations pour que les clientes puissent réserver.</div>';
+  $('#pics').innerHTML=(s.photos||[]).map((p,i)=>`<div><img data-ph="${esc(p)}" src="${esc(blob(p))}" alt="" loading="lazy"><button data-delpic="${i}">Retirer</button></div>`).join('')||'<p class="mut" style="grid-column:1/-1">Aucune photo pour l’instant.</p>';
+}
+
+/* ---------- Espace patron (propriétaire de l'appli) ---------- */
+function vPatron(){
+  if(!isOwner){view.innerHTML='<div class="wrap pad"><div class="empty">Cet espace est réservé au propriétaire de l’application.</div></div>';return}
+  const n=cfg.numbers||{};
+  view.innerHTML=`<div class="wrap pad"><h2>Espace patron</h2><p class="mut" style="margin-top:0">Ton argent, tes salons, tes abonnements.</p>
+  <div class="stats" id="pstats"></div>
+  <section><h3>Paiements à vérifier</h3><p class="mut" style="margin-top:0">Compare l’ID avec le SMS reçu sur ton téléphone, puis valide.</p><div id="pwait"></div></section>
+  <section><h3>Mes salons</h3><div id="psal"></div></section>
+  <section><h3>Mes comptes pour recevoir l’argent</h3><div class="card"><form id="cf">
+  <p class="mut" style="margin-top:0">Ces numéros s’affichent aux salons quand ils paient leur abonnement.</p>
+  <div class="g2">${OPS.map(([k,nm])=>`<div><label for="c-${k}">${nm}</label><input id="c-${k}" type="tel" value="${esc(n[k]||'')}" placeholder="07 00 00 00 00"></div>`).join('')}
+  <div><label for="c-h">Nom du titulaire</label><input id="c-h" value="${esc(cfg.holder||'')}"></div>
+  <div><label for="c-p">Prix de l’abonnement / mois (FCFA)</label><input id="c-p" type="number" min="0" step="500" value="${price()}"></div>
+  <div><label for="c-t">Jours d’essai gratuit</label><input id="c-t" type="number" min="0" value="${trial()}"></div></div>
+  <p id="cfm" class="mut"></p><button class="acc">Enregistrer</button></form></div></section>
+  <section><h3>Photos de la page d’accueil</h3><p class="mut" style="margin-top:0">Mets tes plus belles photos de coiffures et de modèles (des photos que tu as le droit d’utiliser). Elles défilent en grand sur l’accueil.</p>
+  <div class="pics" id="hpics"></div>
+  <label class="btn alt" style="margin-top:10px;display:inline-flex" id="hupl">Ajouter des photos<input type="file" accept="image/*" multiple hidden id="hpf"></label> <span id="hpm" class="mut"></span></section></div>`;
+  $('#cf').addEventListener('submit',async e=>{e.preventDefault();const numbers={};OPS.forEach(([k])=>numbers[k]=$('#c-'+k).value.trim());$('#cfm').textContent='Enregistrement…';
+    try{await db.doc('config/platform').set({...cfg,numbers,holder:$('#c-h').value.trim(),price:Math.max(0,+$('#c-p').value||0),trialDays:Math.max(0,+$('#c-t').value||0)});$('#cfm').textContent='Enregistré.'}catch(err){$('#cfm').textContent='Non enregistré. Réessaie.'}});
+    $('#hpf').addEventListener('change',async e=>{const fs=[...e.target.files].slice(0,8);if(!fs.length)return;$('#hpm').textContent='Envoi…';const ids=[];
+    for(const f of fs){try{ids.push(await upload(f))}catch(err){$('#hpm').textContent='Une photo n’a pas pu être envoyée.'}}
+    if(ids.length){try{await db.doc('config/platform').set({...cfg,heroPhotos:[...(cfg.heroPhotos||[]),...ids].slice(0,10)});$('#hpm').textContent='Ajouté.'}catch(err){$('#hpm').textContent='Non enregistré.'}}
+    e.target.value=''});
+  rPatron();
+}
+function rPatron(){
+  if(!$('#pwait'))return;
+  const mo=today().slice(0,7),val=payments.filter(p=>p.status==='valide');
+  const act=salons.filter(s=>{const p=paidUntil(s);return p&&p>=today()}).length;
+  $('#pstats').innerHTML=[['Encaissé ce mois',fcfa(val.filter(p=>ymd(new Date(p.validatedAt||p.createdAt)).startsWith(mo)).reduce((a,p)=>a+(+p.amount||0),0))],['Total encaissé',fcfa(val.reduce((a,p)=>a+(+p.amount||0),0))],['Salons qui paient',act],['Salons inscrits',salons.length]].map(([l,v])=>`<div><span>${l}</span><b>${esc(v)}</b></div>`).join('');
+  const w=payments.filter(p=>p.status==='a_verifier').sort((a,b)=>a.createdAt-b.createdAt);
+  $('#pwait').innerHTML=w.length?w.map(p=>`<div class="bk"><div class="h">${esc(p.months)}m</div><div><b>${esc(p.salonName)}</b> · <span class="price">${fcfa(p.amount)}</span><br>
+  <span class="mut">${esc(OPN[p.op]||p.op)} · ID <b>${esc(p.tx)}</b> · ${esc(frShort(ymd(new Date(p.createdAt))))}</span>
+  <div class="acts"><button class="acc" data-val="${esc(p.id)}">Valider</button><button class="alt" data-ref="${esc(p.id)}">Refuser</button></div></div></div>`).join(''):'<div class="empty">Aucun paiement en attente.</div>';
+  const t=today();
+  $('#psal').innerHTML=salons.length?salons.slice().sort((a,b)=>activeUntil(a).localeCompare(activeUntil(b))).map(s=>{const[c,l]=subState(s);const w2=wa(s.phone,`Bonjour ${s.name}, votre abonnement Koiffi ${activeUntil(s)<t?'a expiré':'arrive à échéance le '+frShort(activeUntil(s))}. Renouvelez depuis Mon salon pour rester visible.`);
+    return `<div class="bk"><div class="h">${visible(s)?'✓':'✕'}</div><div><b>${esc(s.name)}</b> · ${esc(s.quartier)}<br><span class="mut">Tél. ${esc(s.phone)} · ${bookings.filter(b=>b.salonId===s.id).length} réservations</span><br><span class="tag ${c}">${esc(l)}</span>
+    <div class="acts"><button class="alt" data-plus="${esc(s.id)}">+1 mois offert / payé en main</button>${w2?`<a class="btn alt" href="${esc(w2)}" target="_blank" rel="noopener">Relancer sur WhatsApp</a>`:''}</div></div></div>`}).join(''):'<div class="empty">Aucun salon inscrit pour l’instant.</div>';
+  $('#hpics').innerHTML=(cfg.heroPhotos||[]).map((p,i)=>`<div><img data-ph="${esc(p)}" src="${esc(blob(p))}" alt="" loading="lazy"><button data-delhero="${i}">Retirer</button></div>`).join('')||'<p class="mut" style="grid-column:1/-1">Aucune photo : l’accueil affiche les portraits illustrés.</p>';
+}
+async function extend(salonId,months){
+  const s=salons.find(x=>x.id===salonId);if(!s)return;
+  const base=activeUntil(s)>=today()?activeUntil(s):today();
+  await db.doc('subs/'+salonId).set({paidUntil:addMonths(base,months),updatedAt:Date.now()});
+}
+
+/* ---------- Navigation ---------- */
+function route(){
+  const h=location.hash.slice(1)||'accueil';
+  if(h==='salons-liste'){return}
+  cur=h.startsWith('salon-')?'salon':h;
+  document.querySelectorAll('#tabs a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===cur||(cur==='salon'&&a.dataset.v==='accueil')));
+  if(cur==='salon')vSalon(h.slice(6));else if(cur==='rdv')vRdv();else if(cur==='pro')vPro();else if(cur==='patron')vPatron();else{cur='accueil';vAccueil()}
+  fillPh();window.scrollTo(0,0);
+}
+function refresh(){
+  if(cur==='accueil'){const hp=document.querySelectorAll('#hero .bg img').length;if(hp!==(cfg.heroPhotos||[]).length&&!typing(view))vAccueil();else rSalons()}
+  else if(cur==='rdv')rRdv();
+  else if(cur==='salon'){if(!$('#slots'))vSalon(location.hash.slice(7));else rSlots()}
+  else if(cur==='pro'){if(!isPro()){if(proFor!=='auth')vPro()}else{const s=mySalon();if(proFor!==(s?s.id:'none'))vPro();else rPro()}}
+  else if(cur==='patron'){if(!$('#pwait'))vPatron();else rPatron()}
+  fillPh();
+}
+document.addEventListener('focusout',()=>{if(pending){pending=false;setTimeout(refresh,50)}});
+document.addEventListener('click',async e=>{
+  const T=s=>e.target.closest(s);
+  let x;
+  if(x=T('[data-q]')){quart=x.dataset.q;document.querySelectorAll('#qf .chip').forEach(c=>c.classList.toggle('on',c===x));rSalons();return}
+  if(x=T('[data-kw]')){q=q===x.dataset.kw?'':x.dataset.kw;$('#q').value=q;document.querySelectorAll('#sty .style').forEach(c=>c.classList.toggle('on',c.dataset.kw===q));rSalons();$('#salons-liste').scrollIntoView({behavior:'smooth'});return}
+  if(x=T('[data-t]')){if(x.disabled)return;sel.time=x.dataset.t;document.querySelectorAll('#slots button').forEach(c=>c.classList.toggle('on',c===x));rSum();return}
+  if(x=T('[data-copy]')){try{await navigator.clipboard.writeText(x.dataset.copy);x.textContent='Copié !'}catch(err){x.textContent='Copie impossible'}setTimeout(()=>{x.textContent='Copier'},1800);return}
+  if(x=T('[data-op]')){const box=x.closest('.paybox'),b=bookings.find(v=>v.id===box.dataset.b),s=b&&salons.find(v=>v.id===b.salonId);
+    if(!b||!s)return;box.outerHTML=payBox(b,s,x.dataset.op);return}
+  if(!db)return;
+  if(x=T('[data-st]')){x.disabled=true;try{await db.doc('bookings/'+x.dataset.id).update({status:x.dataset.st})}catch(err){x.disabled=false;say('Changement non enregistré. Réessaie.')}return}
+  if(x=T('[data-cancel]')){x.disabled=true;try{await db.doc('bookings/'+x.dataset.cancel).update({status:'annule'})}catch(err){x.disabled=false;say('Annulation impossible. Réessaie.')}return}
+  if(x=T('[data-delsvc]')){const s=mySalon();if(!s)return;const l=[...(s.services||[])];l.splice(+x.dataset.delsvc,1);try{await db.doc('salons/'+s.id).update({services:l})}catch(err){say('Suppression impossible.')}return}
+  if(x=T('[data-delpic]')){const s=mySalon();if(!s)return;const l=[...(s.photos||[])];l.splice(+x.dataset.delpic,1);try{await db.doc('salons/'+s.id).update({photos:l})}catch(err){say('Suppression impossible.')}return}
+  if(x=T('[data-delhero]')){const l=[...(cfg.heroPhotos||[])];l.splice(+x.dataset.delhero,1);try{await db.doc('config/platform').set({...cfg,heroPhotos:l})}catch(err){say('Suppression impossible.')}return}
+  if(x=T('[data-plus]')){x.disabled=true;try{await extend(x.dataset.plus,1)}catch(err){x.disabled=false;say('Impossible de prolonger.')}return}
+  if(x=T('[data-val]')){const p=payments.find(v=>v.id===x.dataset.val);if(!p)return;x.disabled=true;
+    try{await extend(p.salonId,+p.months||1);await db.doc('payments/'+p.id).update({status:'valide',validatedAt:Date.now()})}catch(err){x.disabled=false;say('Validation impossible. Réessaie.')}return}
+  if(x=T('[data-ref]')){x.disabled=true;try{await db.doc('payments/'+x.dataset.ref).update({status:'refuse'})}catch(err){x.disabled=false}return}
+});
+document.addEventListener('submit',async e=>{
+  const f=e.target.closest('.txf');if(!f)return;e.preventDefault();
+  const box=f.closest('.paybox'),id=box.dataset.b,tx=f.tx.value.trim(),op=(box.querySelector('.op.on')||{}).dataset?.op||'';
+  if(!tx||!db)return;
+  try{await db.doc('bookingPrivate/'+id).update({tx,payOp:op,paidAt:Date.now()});box.innerHTML='<p class="tag paye">Merci ! Ton paiement est envoyé, le salon va le vérifier.</p>'}catch(err){say('Paiement non déclaré. Réessaie.')}
+});
+window.addEventListener('hashchange',route);
+route();
+
+/* ---------- Données ---------- */
+const timer=setTimeout(()=>{if(!gotS)say('La connexion est lente… vérifie ton réseau.')},10000);
+const docsOf=sn=>sn.docs.map(d=>({...d.data(),id:d.id}));
+onSnapshot(collection(fs,'salons'),sn=>{salons=docsOf(sn);gotS=true;clearTimeout(timer);say('');refresh()},()=>say('Impossible de charger les salons.'));
+onSnapshot(collection(fs,'bookings'),sn=>{pubB=docsOf(sn);gotB=true;mergeB();refresh()},()=>{});
+onSnapshot(collection(fs,'subs'),sn=>{subs=Object.fromEntries(sn.docs.map(d=>[d.id,d.data()]));refresh()},()=>{});
+onSnapshot(doc(fs,'config','platform'),sn=>{cfg=sn.exists()?{...sn.data()}:{};refresh()},()=>{});
+onSnapshot(collection(fs,'photos'),sn=>{sn.docs.forEach(d=>{photoMap[d.id]=d.data().data||''});refresh()},()=>{});
+function handleUser(u){
+  user=u;me=u.uid;isOwner=!!(u.email&&u.email.toLowerCase()===ADMIN_EMAIL&&u.emailVerified);
+  if(u.email&&u.email.toLowerCase()===ADMIN_EMAIL&&!u.emailVerified)say('Pour ouvrir l’espace Patron : clique sur le lien de vérification reçu sur koiffi.ci@gmail.com, puis recharge la page.');
+  $('#tab-patron').hidden=!isOwner;
+  unsubs.forEach(f=>f());unsubs=[];privSrc={};privs={};payments=[];mergeB();
+  const addPriv=k=>sn=>{privSrc[k]=Object.fromEntries(sn.docs.map(d=>[d.id,d.data()]));privs=Object.assign({},...Object.values(privSrc));mergeB();refresh()};
+  const setPay=sn=>{payments=docsOf(sn);refresh()};
+  if(isOwner){unsubs.push(onSnapshot(collection(fs,'bookingPrivate'),addPriv('all'),()=>{}));unsubs.push(onSnapshot(collection(fs,'payments'),setPay,()=>{}))}
+  else{unsubs.push(onSnapshot(query(collection(fs,'bookingPrivate'),where('createdBy','==',me)),addPriv('mine'),()=>{}));
+    if(isPro()){unsubs.push(onSnapshot(query(collection(fs,'bookingPrivate'),where('salonOwner','==',me)),addPriv('salon'),()=>{}));
+      unsubs.push(onSnapshot(query(collection(fs,'payments'),where('salonOwner','==',me)),setPay,()=>{}))}}
+  proFor=undefined;route();
+}
+onAuthStateChanged(auth,u=>{if(!u){user=null;me=null;signInAnonymously(auth).catch(()=>say('Connexion impossible. Vérifie ton réseau.'));return}handleUser(u)});
+}
+</script>
+</body>
+</html>
