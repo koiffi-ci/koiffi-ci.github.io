@@ -26,6 +26,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--mg);outline-offset:2px}
 input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--ink)}
 label{display:block;font-weight:500;font-size:14px;margin:12px 0 4px}
+input[type=time],input[type=date]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;text-align:left}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 .mut{color:var(--mut);font-size:14px}
 .card{background:var(--card);border-radius:20px;padding:18px;border:1px solid var(--line)}
@@ -629,10 +630,12 @@ onSnapshot(collection(fs,'bookings'),sn=>{pubB=docsOf(sn);gotB=true;mergeB();ref
 onSnapshot(collection(fs,'subs'),sn=>{subs=Object.fromEntries(sn.docs.map(d=>[d.id,d.data()]));refresh()},()=>{});
 onSnapshot(doc(fs,'config','platform'),sn=>{cfg=sn.exists()?{...sn.data()}:{};refresh()},()=>{});
 onSnapshot(collection(fs,'photos'),sn=>{sn.docs.forEach(d=>{photoMap[d.id]=d.data().data||''});refresh()},()=>{});
-function handleUser(u){
+async function handleUser(u){
+  if(u.email&&u.email.toLowerCase()===ADMIN_EMAIL&&!u.emailVerified){try{await u.reload();await u.getIdToken(true);u=auth.currentUser||u}catch(_){}}
   user=u;me=u.uid;isOwner=!!(u.email&&u.email.toLowerCase()===ADMIN_EMAIL&&u.emailVerified);
   if(u.email&&u.email.toLowerCase()===ADMIN_EMAIL&&!u.emailVerified)say('Pour ouvrir l’espace Patron : clique sur le lien de vérification reçu sur koiffi.ci@gmail.com, puis recharge la page.');
   $('#tab-patron').hidden=!isOwner;
+  if(isOwner&&statusEl.textContent.startsWith('Pour ouvrir'))say('');
   unsubs.forEach(f=>f());unsubs=[];privSrc={};privs={};payments=[];mergeB();
   const addPriv=k=>sn=>{privSrc[k]=Object.fromEntries(sn.docs.map(d=>[d.id,d.data()]));privs=Object.assign({},...Object.values(privSrc));mergeB();refresh()};
   const setPay=sn=>{payments=docsOf(sn);refresh()};
